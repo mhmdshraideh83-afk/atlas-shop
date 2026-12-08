@@ -32,3 +32,10 @@ create policy "public reads product images" on storage.objects for select to ano
 create policy "owner uploads product images" on storage.objects for insert to authenticated with check(bucket_id='product-images' and public.is_store_owner());
 create policy "owner updates product images" on storage.objects for update to authenticated using(bucket_id='product-images' and public.is_store_owner()) with check(bucket_id='product-images' and public.is_store_owner());
 create policy "owner deletes product images" on storage.objects for delete to authenticated using(bucket_id='product-images' and public.is_store_owner());
+
+-- SQL privileges are separate from RLS policies; grants permit requests to reach RLS.
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.products, public.product_images, public.product_variants to anon;
+grant select, insert, update, delete on public.store_admins, public.categories, public.products, public.product_images, public.product_variants to authenticated;
+grant select, update on public.orders to authenticated;
+grant select on public.order_items to authenticated;
